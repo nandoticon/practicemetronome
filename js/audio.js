@@ -17,7 +17,7 @@
       }
 
       setVolume(volume) {
-        this.volume = clamp(volume, 0, 1);
+        this.volume = Number.isFinite(volume) ? clamp(volume, 0, 1) : this.volume;
         if (this.master) this.master.gain.setTargetAtTime(this.volume, this.now, 0.01);
       }
 
@@ -49,6 +49,7 @@
 
       scheduleClick(time, accent, isSubdivision = false) {
         const ctx = this.ctx;
+        if (!ctx || !Number.isFinite(time)) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = this.clickTone.type;
@@ -59,7 +60,7 @@
         gain.gain.exponentialRampToValueAtTime(peak, time + 0.002);
         gain.gain.exponentialRampToValueAtTime(0.0001, time + CONFIG.CLICK_DURATION);
         osc.connect(gain);
-        gain.connect(this.master);
+        gain.connect(this.master || ctx.destination);
         osc.start(time);
         osc.stop(time + CONFIG.CLICK_DURATION + 0.01);
         osc.onended = () => {
@@ -70,6 +71,7 @@
 
       scheduleAlert(time, freq = 880, duration = 0.25) {
         const ctx = this.ctx;
+        if (!ctx || !Number.isFinite(time)) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
@@ -78,7 +80,7 @@
         gain.gain.exponentialRampToValueAtTime(0.7, time + 0.01);
         gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
         osc.connect(gain);
-        gain.connect(this.master);
+        gain.connect(this.master || ctx.destination);
         osc.start(time);
         osc.stop(time + duration + 0.02);
         osc.onended = () => {
@@ -89,6 +91,7 @@
 
       scheduleCue(time, freq = 880, duration = 0.16) {
         const ctx = this.ctx;
+        if (!ctx || !Number.isFinite(time)) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
@@ -97,7 +100,8 @@
         gain.gain.exponentialRampToValueAtTime(0.28, time + 0.008);
         gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        // Route cues through the master gain so the volume control applies.
+        gain.connect(this.master || ctx.destination);
         osc.start(time);
         osc.stop(time + duration + 0.02);
         osc.onended = () => {
@@ -127,16 +131,18 @@
       }
 
       setBpm(bpm) {
-        this.bpm = clamp(bpm, CONFIG.MIN_BPM, CONFIG.MAX_BPM);
+        this.bpm = Number.isFinite(bpm) ? clamp(bpm, CONFIG.MIN_BPM, CONFIG.MAX_BPM) : this.bpm;
       }
 
       setBeatsPerBar(n) {
-        this.beatsPerBar = n;
-        if (this.beatIndex >= n) this.beatIndex = 0;
+        const value = Number.isFinite(n) ? Math.max(1, Math.round(n)) : this.beatsPerBar;
+        this.beatsPerBar = value;
+        if (this.beatIndex >= value) this.beatIndex = 0;
       }
 
       setSubdivisions(count) {
-        this.subdivisions = count;
+        const value = Number.isFinite(count) ? Math.max(1, Math.round(count)) : this.subdivisions;
+        this.subdivisions = value;
       }
 
       setAccentPattern(pattern) {
@@ -144,7 +150,7 @@
       }
 
       setStopAt(time) {
-        this.stopAt = time;
+        this.stopAt = Number.isFinite(time) ? time : null;
       }
 
       isAccented(beatIndex) {
