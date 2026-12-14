@@ -18,15 +18,19 @@
   };
   const setLanguage = (language) => {
     current = supported.includes(language) ? language : "en-US";
-    document.documentElement.lang = current;
-    document.querySelectorAll("[data-i18n]").forEach((element) => {
-      const key = element.dataset.i18n;
-      element.textContent = translate(key);
-    });
-    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
-      element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
-    });
-    document.title = translate("pageTitle");
+    if (typeof document !== "undefined") {
+      if (document.documentElement) document.documentElement.lang = current;
+      if (typeof document.querySelectorAll === "function") {
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          element.textContent = translate(key);
+        });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+          element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
+        });
+      }
+      try { document.title = translate("pageTitle"); } catch { /* ignore */ }
+    }
     return current;
   };
   const api = Object.freeze({ translate, setLanguage, get language() { return current; }, supported, keys });
