@@ -176,6 +176,7 @@ h3 {
   line-height: 1.45;
 }
 
+
 .app-header {
   grid-area: header;
   display: flex;
@@ -480,6 +481,7 @@ body.has-sticky-playback .sticky-playback {
   visibility: visible;
   transition: transform 260ms cubic-bezier(0.22, 0.8, 0.24, 1), opacity 200ms ease;
 }
+
 
 .beat-row {
   display: grid;
@@ -1274,6 +1276,7 @@ body.has-sticky-playback .sticky-playback {
 .endurance-progress.is-exiting {
   animation: endurance-exit 180ms ease-in both;
 }
+
 
 @keyframes endurance-enter {
   from {

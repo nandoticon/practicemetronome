@@ -28,14 +28,15 @@ const bodyTag = "<body>";
 if (!html.includes(bodyTag)) throw new Error("Could not find the body tag for the inline icon sprite.");
 html = html.replace(bodyTag, `${bodyTag}\n${embeddedIcons}`);
 html = html.replaceAll("./img/lucide.svg#", "#");
-const styles = ["base.css", "layout-beats.css", "tempo-controls.css", "settings.css", "readout-accessibility.css"];
+const styles = ["base.css", "header.css", "layout-beats.css", "beats.css", "tempo-controls.css", "settings.css", "training-progress.css", "readout-accessibility.css"];
 const locales = ["en-US.js", "pt-BR.js", "es.js", "it.js", "fr.js", "de.js", "ja.js", "zh-CN.js", "ko.js"];
 const scripts = [
   "storage.js",
   "audio.js",
   "timing.js",
   "i18n.js",
-  "app-controls.js",
+    "app-controls.js",
+  "app-transport.js",
   "app-training.js",
   "app-ui.js",
   "app.js",
