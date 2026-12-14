@@ -1175,6 +1175,7 @@
   const validAccents = new Set(["downbeat", "backbeat", "every", "none"]);
   const validLanguages = new Set(["en-US", "pt-BR", "es", "it", "fr", "de", "ja", "zh-CN", "ko"]);
   let saveTimer = 0;
+  let pendingState = null;
 
   const load = () => {
     try {
@@ -1215,16 +1216,30 @@
     }
   };
 
-  const save = (state) => {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(state));
-      } catch {
-        /* Storage may be unavailable or full. */
-      }
-    }, WAIT_MS);
+  const writeSettings = (state) => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
   };
+
+  const flush = () => {
+    if (!saveTimer) return true;
+    clearTimeout(saveTimer);
+    saveTimer = 0;
+    const state = pendingState;
+    pendingState = null;
+    return state ? writeSettings(state) : true;
+  };
+
+  const save = (state) => {
+    pendingState = state;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flush, WAIT_MS);
+  };
+
+  // Write pending settings now, so a change made just before the page closes is not lost.
+  if (typeof window !== "undefined") {
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+  }
 
   const loadSessions = () => {
     try {
@@ -1262,7 +1277,7 @@
     return true;
   };
 
-  const api = { load, save, loadSessions, saveSession, clearSessions };
+  const api = { load, save, flush, loadSessions, saveSession, clearSessions };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.MetronomeStorage = Object.freeze(api);
 })();
@@ -1287,7 +1302,7 @@
       }
 
       setVolume(volume) {
-        this.volume = clamp(volume, 0, 1);
+        this.volume = Number.isFinite(volume) ? clamp(volume, 0, 1) : this.volume;
         if (this.master) this.master.gain.setTargetAtTime(this.volume, this.now, 0.01);
       }
 
@@ -1319,6 +1334,7 @@
 
       scheduleClick(time, accent, isSubdivision = false) {
         const ctx = this.ctx;
+        if (!ctx || !Number.isFinite(time)) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = this.clickTone.type;
@@ -1329,7 +1345,7 @@
         gain.gain.exponentialRampToValueAtTime(peak, time + 0.002);
         gain.gain.exponentialRampToValueAtTime(0.0001, time + CONFIG.CLICK_DURATION);
         osc.connect(gain);
-        gain.connect(this.master);
+        gain.connect(this.master || ctx.destination);
         osc.start(time);
         osc.stop(time + CONFIG.CLICK_DURATION + 0.01);
         osc.onended = () => {
@@ -1340,6 +1356,7 @@
 
       scheduleAlert(time, freq = 880, duration = 0.25) {
         const ctx = this.ctx;
+        if (!ctx || !Number.isFinite(time)) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
@@ -1348,7 +1365,7 @@
         gain.gain.exponentialRampToValueAtTime(0.7, time + 0.01);
         gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
         osc.connect(gain);
-        gain.connect(this.master);
+        gain.connect(this.master || ctx.destination);
         osc.start(time);
         osc.stop(time + duration + 0.02);
         osc.onended = () => {
@@ -1359,6 +1376,7 @@
 
       scheduleCue(time, freq = 880, duration = 0.16) {
         const ctx = this.ctx;
+        if (!ctx || !Number.isFinite(time)) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
@@ -1367,7 +1385,8 @@
         gain.gain.exponentialRampToValueAtTime(0.28, time + 0.008);
         gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        // Route cues through the master gain so the volume control applies.
+        gain.connect(this.master || ctx.destination);
         osc.start(time);
         osc.stop(time + duration + 0.02);
         osc.onended = () => {
@@ -1397,16 +1416,18 @@
       }
 
       setBpm(bpm) {
-        this.bpm = clamp(bpm, CONFIG.MIN_BPM, CONFIG.MAX_BPM);
+        this.bpm = Number.isFinite(bpm) ? clamp(bpm, CONFIG.MIN_BPM, CONFIG.MAX_BPM) : this.bpm;
       }
 
       setBeatsPerBar(n) {
-        this.beatsPerBar = n;
-        if (this.beatIndex >= n) this.beatIndex = 0;
+        const value = Number.isFinite(n) ? Math.max(1, Math.round(n)) : this.beatsPerBar;
+        this.beatsPerBar = value;
+        if (this.beatIndex >= value) this.beatIndex = 0;
       }
 
       setSubdivisions(count) {
-        this.subdivisions = count;
+        const value = Number.isFinite(count) ? Math.max(1, Math.round(count)) : this.subdivisions;
+        this.subdivisions = value;
       }
 
       setAccentPattern(pattern) {
@@ -1414,7 +1435,7 @@
       }
 
       setStopAt(time) {
-        this.stopAt = time;
+        this.stopAt = Number.isFinite(time) ? time : null;
       }
 
       isAccented(beatIndex) {
@@ -1484,9 +1505,12 @@
     }
 
     configure({ start, target, minutes }) {
-      this.start = clamp(start, 30, 300);
-      this.target = clamp(target, 30, 300);
-      this.durationSec = Math.max(1, minutes) * 60;
+      const s = Number.isFinite(start) ? start : this.start;
+      const tg = Number.isFinite(target) ? target : this.target;
+      const m = Number.isFinite(minutes) ? minutes : 1;
+      this.start = clamp(s, 30, 300);
+      this.target = clamp(tg, 30, 300);
+      this.durationSec = Math.max(1, m) * 60;
     }
 
     begin(atTime) {
@@ -1494,7 +1518,8 @@
     }
 
     sample(atTime) {
-      const elapsed = Math.max(0, atTime - this.startedAt);
+      const now = Number.isFinite(atTime) ? atTime : this.startedAt;
+      const elapsed = Math.max(0, now - this.startedAt);
       const progress = clamp(elapsed / this.durationSec, 0, 1);
       const bpm = this.start + (this.target - this.start) * progress;
       return { bpm: Math.round(bpm), progress, rampDone: progress >= 1 };
@@ -1503,20 +1528,21 @@
 
   class SpeedLoopCadence {
     constructor(bars = 4) {
-      this.bars = bars;
+      this.bars = Number.isFinite(bars) ? Math.max(1, Math.round(bars)) : 4;
       this.beatCount = 0;
       this.beatsPerBar = 4;
     }
 
     reset(bars = this.bars) {
-      this.bars = bars;
+      this.bars = Number.isFinite(bars) ? Math.max(1, Math.round(bars)) : this.bars;
       this.beatCount = 0;
     }
 
     advance(beatsPerBar) {
-      this.beatsPerBar = beatsPerBar;
+      const perBar = Number.isFinite(beatsPerBar) && beatsPerBar >= 1 ? Math.round(beatsPerBar) : this.beatsPerBar;
+      this.beatsPerBar = perBar;
       this.beatCount += 1;
-      const phraseBeats = beatsPerBar * this.bars;
+      const phraseBeats = perBar * this.bars;
       return this.beatCount > 1 && (this.beatCount - 1) % phraseBeats === 0;
     }
 
@@ -1528,21 +1554,26 @@
 
   class EnduranceWorkout {
     constructor({ practiceSeconds, restSeconds, sessions }) {
-      this.practiceSeconds = Math.max(1, practiceSeconds);
-      this.restSeconds = Math.max(0, restSeconds);
-      this.sessions = Math.max(1, sessions);
+      const practice = Number.isFinite(practiceSeconds) ? practiceSeconds : 30;
+      const rest = Number.isFinite(restSeconds) ? restSeconds : 0;
+      const sessionCount = Number.isFinite(sessions) ? sessions : 1;
+      this.practiceSeconds = Math.max(1, practice);
+      this.restSeconds = Math.max(0, rest);
+      this.sessions = Math.max(1, sessionCount);
       this.currentSession = 0;
       this.phase = "idle";
       this.phaseEndsAt = 0;
     }
 
     start(atTime) {
+      const t = Number.isFinite(atTime) ? atTime : 0;
       this.currentSession = 1;
       this.phase = "practice";
-      this.phaseEndsAt = atTime + this.practiceSeconds;
+      this.phaseEndsAt = t + this.practiceSeconds;
     }
 
     advance(atTime) {
+      if (!Number.isFinite(atTime)) return null;
       if (this.phase === "idle" || atTime < this.phaseEndsAt) return null;
       if (this.phase === "practice") {
         if (this.currentSession >= this.sessions) return "complete";
@@ -1560,10 +1591,12 @@
   }
 
   const initialBpm = (mode, bpm, loopStart) =>
-    mode === "speedloop" ? clamp(loopStart, 30, 300) : bpm;
+    mode === "speedloop"
+      ? clamp(Number.isFinite(loopStart) ? loopStart : 120, 30, 300)
+      : (Number.isFinite(bpm) ? bpm : 120);
 
   const practiceTimerEnd = (atTime, enabled, minutes) =>
-    enabled ? atTime + Math.max(1, minutes) * 60 : null;
+    enabled ? (Number.isFinite(atTime) ? atTime : 0) + Math.max(1, Number.isFinite(minutes) ? minutes : 1) * 60 : null;
 
   const api = { SpeedRamp, SpeedLoopCadence, EnduranceWorkout, initialBpm, practiceTimerEnd };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -1591,15 +1624,19 @@
   };
   const setLanguage = (language) => {
     current = supported.includes(language) ? language : "en-US";
-    document.documentElement.lang = current;
-    document.querySelectorAll("[data-i18n]").forEach((element) => {
-      const key = element.dataset.i18n;
-      element.textContent = translate(key);
-    });
-    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
-      element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
-    });
-    document.title = translate("pageTitle");
+    if (typeof document !== "undefined") {
+      if (document.documentElement) document.documentElement.lang = current;
+      if (typeof document.querySelectorAll === "function") {
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          element.textContent = translate(key);
+        });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+          element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
+        });
+      }
+      try { document.title = translate("pageTitle"); } catch { /* ignore */ }
+    }
     return current;
   };
   const api = Object.freeze({ translate, setLanguage, get language() { return current; }, supported, keys });
@@ -1920,7 +1957,7 @@
       this.el.themeSelect.value = value;
       if (value === "system") delete document.documentElement.dataset.theme;
       else document.documentElement.dataset.theme = value;
-      const systemLight = window.matchMedia?.("(prefers-color-scheme: light)").matches ?? false;
+      const systemLight = window.matchMedia?.("(prefers-color-scheme: light)")?.matches ?? false;
       document.querySelector('meta[name="theme-color"]')?.setAttribute(
         "content",
         (value === "light" || (value === "system" && systemLight)) ? "#f3f5f8" : "#101114"
@@ -2002,10 +2039,11 @@
 
     observePlaybackControls() {
       if (!("IntersectionObserver" in window) || !this.el.consoleActions) return;
-      const mobile = window.matchMedia("(max-width: 759px)");
+      const mediaQuery = (typeof window.matchMedia === "function") ? window.matchMedia("(max-width: 759px)") : null;
+      if (!mediaQuery) return;
       let actionsVisible = true;
       const update = () => {
-        const visible = mobile.matches && !actionsVisible;
+        const visible = mediaQuery.matches && !actionsVisible;
         this.el.stickyPlayback.hidden = !visible;
         document.body.classList.toggle("has-sticky-playback", visible);
       };
@@ -2014,8 +2052,8 @@
         update();
       }, { threshold: [0, 0.25] });
       observer.observe(this.el.consoleActions);
-      if (mobile.addEventListener) mobile.addEventListener("change", update);
-      else mobile.addListener(update);
+      if (mediaQuery.addEventListener) mediaQuery.addEventListener("change", update);
+      else mediaQuery.addListener(update);
       update();
     },
 
@@ -2318,7 +2356,12 @@
       e.plus5.addEventListener("click", () => this.nudge(5));
 
       e.slider.addEventListener("input", () => {
-        this.setBpm(toInt(e.slider.value, this.state.bpm));
+        const parsed = Number(e.slider.value);
+        if (!Number.isFinite(parsed) || e.slider.value === "") {
+          this.renderBpm();
+          return;
+        }
+        this.setBpm(Math.round(parsed));
       });
 
       e.beatsPerBar.addEventListener("change", () => {
@@ -2349,7 +2392,8 @@
       });
 
       e.subdivisions.addEventListener("change", () => {
-        this.state.subdivisions = Number(e.subdivisions.value);
+        this.state.subdivisions = Math.max(1, Math.round(toInt(e.subdivisions.value, 1)));
+        e.subdivisions.value = String(this.state.subdivisions);
         this.scheduler.setSubdivisions(this.state.subdivisions);
         this.persist();
       });
@@ -2361,7 +2405,10 @@
       });
 
       e.volume.addEventListener("input", () => {
-        this.state.volume = Number(e.volume.value);
+        const parsed = Number(e.volume.value);
+        if (!Number.isFinite(parsed)) return;
+        this.state.volume = clamp(parsed, 0, 1);
+        e.volume.value = String(this.state.volume);
         this.el.volumeValue.value = `${Math.round(this.state.volume * 100)}%`;
         this.engine.setVolume(this.state.volume);
         this.persist();
@@ -2374,7 +2421,9 @@
       });
 
       e.countdownBeats.addEventListener("change", () => {
-        this.state.countdownBeats = toInt(e.countdownBeats.value, 4);
+        const parsed = toInt(e.countdownBeats.value, 4);
+        this.state.countdownBeats = [4, 8].includes(parsed) ? parsed : 4;
+        e.countdownBeats.value = String(this.state.countdownBeats);
         this.persist();
       });
 
@@ -2480,6 +2529,7 @@
     /* -------------------- Tempo -------------------- */
     setBpm(bpm, { fromTap = false } = {}) {
       if (this.running && this.state.mode === MODES.SPEEDLOOP) return;
+      if (!Number.isFinite(bpm)) return;
       const value = clamp(Math.round(bpm), CONFIG.MIN_BPM, CONFIG.MAX_BPM);
       this.state.bpm = value;
       this.scheduler.setBpm(value); // takes effect on next scheduled beat

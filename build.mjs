@@ -6,9 +6,9 @@ const root = dirname(fileURLToPath(import.meta.url));
 const parts = [
   "head.html",
   "header.html",
+  "mode-tabs.html",
   "beat-indicator.html",
   "tempo.html",
-  "mode-tabs.html",
   "metronome-mode.html",
   "speedloop-mode.html",
   "endurance-mode.html",

@@ -237,7 +237,12 @@
       e.plus5.addEventListener("click", () => this.nudge(5));
 
       e.slider.addEventListener("input", () => {
-        this.setBpm(toInt(e.slider.value, this.state.bpm));
+        const parsed = Number(e.slider.value);
+        if (!Number.isFinite(parsed) || e.slider.value === "") {
+          this.renderBpm();
+          return;
+        }
+        this.setBpm(Math.round(parsed));
       });
 
       e.beatsPerBar.addEventListener("change", () => {
@@ -268,7 +273,8 @@
       });
 
       e.subdivisions.addEventListener("change", () => {
-        this.state.subdivisions = Number(e.subdivisions.value);
+        this.state.subdivisions = Math.max(1, Math.round(toInt(e.subdivisions.value, 1)));
+        e.subdivisions.value = String(this.state.subdivisions);
         this.scheduler.setSubdivisions(this.state.subdivisions);
         this.persist();
       });
@@ -280,7 +286,10 @@
       });
 
       e.volume.addEventListener("input", () => {
-        this.state.volume = Number(e.volume.value);
+        const parsed = Number(e.volume.value);
+        if (!Number.isFinite(parsed)) return;
+        this.state.volume = clamp(parsed, 0, 1);
+        e.volume.value = String(this.state.volume);
         this.el.volumeValue.value = `${Math.round(this.state.volume * 100)}%`;
         this.engine.setVolume(this.state.volume);
         this.persist();
@@ -293,7 +302,9 @@
       });
 
       e.countdownBeats.addEventListener("change", () => {
-        this.state.countdownBeats = toInt(e.countdownBeats.value, 4);
+        const parsed = toInt(e.countdownBeats.value, 4);
+        this.state.countdownBeats = [4, 8].includes(parsed) ? parsed : 4;
+        e.countdownBeats.value = String(this.state.countdownBeats);
         this.persist();
       });
 
@@ -399,6 +410,7 @@
     /* -------------------- Tempo -------------------- */
     setBpm(bpm, { fromTap = false } = {}) {
       if (this.running && this.state.mode === MODES.SPEEDLOOP) return;
+      if (!Number.isFinite(bpm)) return;
       const value = clamp(Math.round(bpm), CONFIG.MIN_BPM, CONFIG.MAX_BPM);
       this.state.bpm = value;
       this.scheduler.setBpm(value); // takes effect on next scheduled beat
