@@ -47,6 +47,18 @@
         window.MetronomeStorage.clearSessions();
         this.renderHistory();
       });
+      if (e.historyExport) {
+        e.historyExport.addEventListener("click", () => this.exportHistory());
+      }
+      if (e.presetLoad) {
+        e.presetLoad.addEventListener("click", () => this.loadPreset());
+      }
+      if (e.presetSave) {
+        e.presetSave.addEventListener("click", () => this.savePreset());
+      }
+      if (e.presetDelete) {
+        e.presetDelete.addEventListener("click", () => this.deletePreset());
+      }
       e.enduranceProgress.addEventListener("animationend", (event) => {
         if (event.target !== e.enduranceProgress) return;
         if (event.animationName === "endurance-enter") {
@@ -118,8 +130,23 @@
       e.accentPattern.addEventListener("change", () => {
         this.state.accentPattern = e.accentPattern.value;
         this.scheduler.setAccentPattern(this.state.accentPattern);
+        this.renderAccentBeats();
         this.persist();
       });
+
+      if (e.vibrateEnabled) {
+        e.vibrateEnabled.addEventListener("change", () => {
+          this.state.vibrateEnabled = e.vibrateEnabled.checked;
+          this.persist();
+        });
+      }
+      if (e.midiEnabled) {
+        e.midiEnabled.addEventListener("change", () => {
+          this.state.midiEnabled = e.midiEnabled.checked;
+          this.persist();
+          if (this.state.midiEnabled) this.initMidi();
+        });
+      }
 
       e.volume.addEventListener("input", () => {
         const parsed = Number(e.volume.value);
@@ -215,9 +242,11 @@
         }
       });
 
-      // Resume audio context if the page was backgrounded/suspended by the OS.
+      // Keep playback running in the background; resume the audio context when visible again.
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) this.handlePlaybackInterruption();
+        if (!document.hidden && this.engine?.ctx?.state === "suspended") {
+          this.engine.ctx.resume().catch(() => {});
+        }
       });
       window.addEventListener("pagehide", () => this.handlePlaybackInterruption());
     },
@@ -500,6 +529,7 @@
       });
       this.sessionLogged = true;
       this.renderHistory(sessions);
+      if (!interrupted) this.updateStreakOnSession();
     },
 
     /* -------------------- Frame loop (UI sync only) -------------------- */
@@ -583,13 +613,118 @@
       }
     },
 
-    releaseWakeLock() {
+          releaseWakeLock() {
       if (!this.wakeLock) return;
       const wakeLock = this.wakeLock;
       this.wakeLock = null;
       wakeLock.release().catch((error) => console.warn("Screen wake lock could not be released.", error));
       this.setWakeLockStatus("");
-    }
+    },
+
+    triggerHaptic(beatIndex) {
+      if (!this.state.vibrateEnabled) return;
+      if (!navigator.vibrate) return;
+      try { navigator.vibrate(beatIndex === 0 ? 20 : 8); } catch { /* ignore */ }
+    },
+
+    midiOutputs: null,
+    async initMidi() {
+      if (!navigator.requestMIDIAccess) return;
+      try {
+        const access = await navigator.requestMIDIAccess({ sysex: false });
+        this.midiOutputs = Array.from(access.outputs.values());
+      } catch (err) {
+        console.warn("MIDI access failed", err);
+        this.midiOutputs = [];
+      }
+    },
+    sendMidiClock() {
+      if (!this.state.midiEnabled) return;
+      if (!this.midiOutputs) this.initMidi();
+      const outputs = this.midiOutputs || [];
+      outputs.forEach((out) => {
+        try { out.send([0xF8]); } catch { /* ignore */ }
+      });
+    },
+
+    savePreset() {
+      const name = window.prompt(t("savePreset"));
+      if (!name) return;
+      const preset = {
+        name: String(name).slice(0, 40),
+        bpm: this.state.bpm,
+        beatsPerBar: this.state.beatsPerBar,
+        subdivisions: this.state.subdivisions,
+        accentPattern: this.state.accentPattern,
+        accentBeats: this.state.accentBeats,
+      };
+      this.state.presets = [...(this.state.presets || []), preset].slice(-20);
+      this.renderPresets();
+      this.persist();
+    },
+    loadPreset() {
+      const idx = Number(this.el.presetSelect?.value);
+      if (!Number.isFinite(idx) || idx < 0) return;
+      const preset = (this.state.presets || [])[idx];
+      if (!preset) return;
+      this.state.bpm = clamp(preset.bpm, CONFIG.MIN_BPM, CONFIG.MAX_BPM);
+      this.state.beatsPerBar = preset.beatsPerBar;
+      this.state.subdivisions = preset.subdivisions;
+      this.state.accentPattern = preset.accentPattern;
+      this.state.accentBeats = preset.accentBeats;
+      this.scheduler.setBeatsPerBar(this.state.beatsPerBar);
+      this.scheduler.setSubdivisions(this.state.subdivisions);
+      this.scheduler.setAccentPattern(this.state.accentPattern);
+      this.scheduler.setAccentBeats(this.state.accentBeats);
+      this.scheduler.setBpm(this.state.bpm);
+      this.visualizer.rebuild(this.state.beatsPerBar);
+      this.updateBeatCounter();
+      this.applyStateToUI();
+      this.renderBpm();
+      this.renderAccentBeats();
+      this.persist();
+    },
+    deletePreset() {
+      const idx = Number(this.el.presetSelect?.value);
+      if (!Number.isFinite(idx) || idx < 0) return;
+      this.state.presets = (this.state.presets || []).filter((_, i) => i !== idx);
+      this.renderPresets();
+      this.persist();
+    },
+
+    exportHistory() {
+      const sessions = window.MetronomeStorage.loadSessions();
+      const rows = [["startedAt", "durationSec", "mode", "startBpm", "endBpm", "interrupted"]];
+      sessions.forEach((s) => rows.push([s.startedAt, s.durationSec, s.mode, s.startBpm, s.endBpm, s.interrupted]));
+      const csv = rows.map((r) => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "practice-history.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    },
+
+    updateStreakOnSession() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (this.state.lastPracticeDate !== today) {
+        // check consecutive
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        if (this.state.lastPracticeDate === yesterday) {
+          this.state.streakDays = (this.state.streakDays || 0) + 1;
+        } else {
+          this.state.streakDays = 1;
+        }
+        this.state.lastPracticeDate = today;
+      }
+      const minutes = Math.round((this.engine.now - this.sessionStartTime) / 60);
+      this.state.totalPracticeMinutes = (this.state.totalPracticeMinutes || 0) + Math.max(1, minutes);
+      this.renderStreak();
+      this.persist();
+    },
 
   });
 })();

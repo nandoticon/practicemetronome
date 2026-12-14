@@ -21,7 +21,7 @@
     MAX_BPM: 300,
     DEFAULT_BPM: 120,
     DEFAULT_BEATS: 4,
-    SCHEDULE_AHEAD: 0.12,      // seconds of audio queued in advance
+    SCHEDULE_AHEAD: 1.0,       // seconds of audio queued in advance (background tab accuracy)
     SCHEDULER_INTERVAL: 25,    // ms between scheduler wakeups
     CLICK_DURATION: 0.045,     // seconds
     CLICK_FREQ_DOWN: 1600,     // Hz, accented downbeat
@@ -129,6 +129,17 @@
         metronomePanel: document.getElementById("metronomePanel"),
         wakeLockEnabled: document.getElementById("wakeLockEnabled"),
         wakeLockStatus: document.getElementById("wakeLockStatus"),
+        vibrateEnabled: document.getElementById("vibrateEnabled"),
+        midiEnabled: document.getElementById("midiEnabled"),
+        accentBeatsRow: document.getElementById("accentBeatsRow"),
+        accentBeats: document.getElementById("accentBeats"),
+        presetSelect: document.getElementById("presetSelect"),
+        presetLoad: document.getElementById("presetLoad"),
+        presetSave: document.getElementById("presetSave"),
+        presetDelete: document.getElementById("presetDelete"),
+        streakLabel: document.getElementById("streakLabel"),
+        historyExport: document.getElementById("historyExport"),
+        installBtn: document.getElementById("installBtn"),
         settingsHint: document.getElementById("settingsHint"),
         themeSelect: document.getElementById("themeSelect"),
         languageSelect: document.getElementById("languageSelect"),
@@ -146,6 +157,8 @@
       this.scheduler = new Scheduler(this.engine, (beatIndex, time, count) => {
         this.visualizer.enqueue(beatIndex, time, count);
         this.handleScheduledBeat(time, count);
+        this.triggerHaptic(beatIndex);
+        this.sendMidiClock();
       });
 
       this.tap = new TapTempo((bpm) => this.setBpm(bpm, { fromTap: true }));

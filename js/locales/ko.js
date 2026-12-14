@@ -116,6 +116,20 @@
       practiceComplete: "연습 시간이 끝났습니다",
       appInitFailed: "앱을 초기화할 수 없습니다.",
       bpmAccessible: "분당 {bpm}박",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {

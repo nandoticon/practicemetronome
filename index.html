@@ -94,6 +94,10 @@
           <option value="light" data-i18n="themeLight">Light</option>
         </select>
       </label>
+      <button class="btn btn-install" id="installBtn" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#download"></use></svg>
+        <span data-i18n="installApp">Install app</span>
+      </button>
     </header>
     <!-- Mode selector -->
     <nav class="mode-tabs" role="tablist" aria-label="Mode" data-i18n-aria-label="mode">
@@ -275,6 +279,10 @@
               <option value="6">6</option>
               <option value="7">7</option>
               <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
             </select>
           </div>
           <div class="field-row toggle-row timer-option">
@@ -323,6 +331,7 @@
               <option value="backbeat" data-i18n="backbeat">Backbeat (2 &amp; 4)</option>
               <option value="every" data-i18n="everyBeat">Every beat</option>
               <option value="none" data-i18n="noAccents">No accents</option>
+              <option value="custom" data-i18n="customAccent">Custom accents</option>
             </select>
           </div>
           <div class="field-row volume-row">
@@ -336,9 +345,34 @@
             <label class="icon-label" for="wakeLockEnabled"><svg class="icon" aria-hidden="true"><use href="#monitor"></use></svg><span data-i18n="keepScreenAwake">Keep screen awake</span></label>
             <input type="checkbox" id="wakeLockEnabled" />
           </div>
+          <div class="field-row toggle-row">
+            <label class="icon-label" for="vibrateEnabled"><svg class="icon" aria-hidden="true"><use href="#smartphone"></use></svg><span data-i18n="hapticFeedback">Haptic feedback</span></label>
+            <input type="checkbox" id="vibrateEnabled" />
+          </div>
+          <div class="field-row toggle-row">
+            <label class="icon-label" for="midiEnabled"><svg class="icon" aria-hidden="true"><use href="#music"></use></svg><span data-i18n="midiOutput">MIDI clock output</span></label>
+            <input type="checkbox" id="midiEnabled" />
+          </div>
           <p class="wake-lock-status" id="wakeLockStatus" aria-live="polite"></p>
+          <div class="field-row" id="accentBeatsRow" hidden>
+            <span class="icon-label"><svg class="icon" aria-hidden="true"><use href="#list-checks"></use></svg><span data-i18n="accentBeatsLabel">Accent beats</span></span>
+            <div class="accent-beats" id="accentBeats"></div>
+          </div>
         </section>
       </div>
+
+      <details class="history-panel" id="presetsPanel">
+        <summary><svg class="icon" aria-hidden="true"><use href="#bookmark"></use></svg><span data-i18n="presets">Presets</span></summary>
+        <div class="history-content">
+          <div class="preset-row">
+            <select id="presetSelect" aria-label="Saved presets" data-i18n-aria-label="presets"></select>
+            <button class="history-clear" id="presetLoad" type="button"><span data-i18n="loadPreset">Load</span></button>
+            <button class="history-clear" id="presetSave" type="button"><span data-i18n="savePreset">Save preset</span></button>
+            <button class="history-clear" id="presetDelete" type="button"><span data-i18n="deletePreset">Delete</span></button>
+          </div>
+          <p class="streak-line" id="streakLabel" aria-live="polite"></p>
+        </div>
+      </details>
 
       <details class="history-panel">
         <summary><svg class="icon" aria-hidden="true"><use href="#history"></use></svg><span data-i18n="recentPractice">Recent practice</span></summary>
@@ -348,6 +382,10 @@
           <button class="history-clear" id="historyClear" type="button" hidden>
             <svg class="icon" aria-hidden="true"><use href="#trash-2"></use></svg>
             <span data-i18n="clearHistory">Clear history</span>
+          </button>
+          <button class="history-clear" id="historyExport" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#download"></use></svg>
+            <span data-i18n="exportHistory">Export CSV</span>
           </button>
         </div>
       </details>

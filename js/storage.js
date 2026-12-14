@@ -27,9 +27,17 @@
     language: "en-US",
     subdivisions: 1,
     accentPattern: "downbeat",
+    vibrateEnabled: false,
+    midiEnabled: false,
+    accentBeats: null,
+    dailyGoalMinutes: 10,
+    presets: [],
+    streakDays: 0,
+    lastPracticeDate: null,
+    totalPracticeMinutes: 0,
   });
   const validTones = new Set(["soft", "classic", "bright"]);
-  const validAccents = new Set(["downbeat", "backbeat", "every", "none"]);
+  const validAccents = new Set(["downbeat", "backbeat", "every", "none", "custom"]);
   const validLanguages = new Set(["en-US", "pt-BR", "es", "it", "fr", "de", "ja", "zh-CN", "ko"]);
   let saveTimer = 0;
   let pendingState = null;
@@ -47,7 +55,7 @@
       };
       return {
         bpm: Math.round(number("bpm", 30, 300)),
-        beatsPerBar: [2, 3, 4, 5, 6, 7, 8].includes(Number(parsed.beatsPerBar)) ? Number(parsed.beatsPerBar) : defaults.beatsPerBar,
+        beatsPerBar: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(Number(parsed.beatsPerBar)) ? Number(parsed.beatsPerBar) : defaults.beatsPerBar,
         mode: ["metronome", "speedloop", "endurance"].includes(parsed.mode) ? parsed.mode : defaults.mode,
         endurancePracticeSeconds: Math.round(number("endurancePracticeSeconds", 1, 3600)),
         enduranceRestSeconds: Math.round(number("enduranceRestSeconds", 0, 3600)),
@@ -67,6 +75,14 @@
         language: validLanguages.has(parsed.language) ? parsed.language : defaults.language,
         subdivisions: [1, 2, 4].includes(Number(parsed.subdivisions)) ? Number(parsed.subdivisions) : defaults.subdivisions,
         accentPattern: validAccents.has(parsed.accentPattern) ? parsed.accentPattern : defaults.accentPattern,
+        vibrateEnabled: typeof parsed.vibrateEnabled === "boolean" ? parsed.vibrateEnabled : defaults.vibrateEnabled,
+        midiEnabled: typeof parsed.midiEnabled === "boolean" ? parsed.midiEnabled : defaults.midiEnabled,
+        accentBeats: Array.isArray(parsed.accentBeats) ? parsed.accentBeats.map((v) => Boolean(v)) : defaults.accentBeats,
+        dailyGoalMinutes: Math.round(number("dailyGoalMinutes", 1, 240)),
+        presets: Array.isArray(parsed.presets) ? parsed.presets.filter((p) => p && typeof p === "object" && typeof p.name === "string").slice(0, 20) : defaults.presets,
+        streakDays: Math.round(number("streakDays", 0, 3650)),
+        lastPracticeDate: typeof parsed.lastPracticeDate === "string" ? parsed.lastPracticeDate : defaults.lastPracticeDate,
+        totalPracticeMinutes: Math.round(number("totalPracticeMinutes", 0, 1000000)),
       };
     } catch {
       return { ...defaults };

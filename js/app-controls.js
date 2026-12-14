@@ -81,7 +81,12 @@
 
         const intervals = [];
         for (let i = 1; i < this.taps.length; i++) intervals.push(this.taps[i] - this.taps[i - 1]);
-        const avgMs = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+        // discard obvious outliers to stabilize tempo
+        const sorted = [...intervals].sort((a, b) => a - b);
+        const median = sorted[Math.floor(sorted.length / 2)];
+        const filtered = intervals.filter((v) => Math.abs(v - median) <= median * 0.35);
+        const list = filtered.length >= 2 ? filtered : intervals;
+        const avgMs = list.reduce((a, b) => a + b, 0) / list.length;
         const bpm = Math.round(60000 / avgMs);
         const clamped = Math.min(CONFIG.MAX_BPM, Math.max(CONFIG.MIN_BPM, bpm));
         this.onTempo(clamped);

@@ -20,6 +20,8 @@
       this.el.countdownBeats.value = String(state.countdownBeats);
       this.el.wakeLockEnabled.checked = state.wakeLockEnabled;
       this.el.wakeLockEnabled.disabled = this.running || !("wakeLock" in navigator);
+      if (this.el.vibrateEnabled) this.el.vibrateEnabled.checked = !!state.vibrateEnabled;
+      if (this.el.midiEnabled) this.el.midiEnabled.checked = !!state.midiEnabled;
       if (!("wakeLock" in navigator)) this.setWakeLockStatus("screenLockUnsupported");
       this.el.loopStart.value = state.loopStart;
       this.el.loopTarget.value = state.loopTarget;
@@ -29,11 +31,15 @@
       this.el.enduranceRestSeconds.value = state.enduranceRestSeconds;
       this.el.enduranceSessions.value = state.enduranceSessions;
       this.updateLoopPhraseText();
+      this.renderPresets();
+      this.renderStreak();
 
       this.scheduler.setBpm(state.bpm);
       this.scheduler.setBeatsPerBar(state.beatsPerBar);
       this.scheduler.setSubdivisions(state.subdivisions);
       this.scheduler.setAccentPattern(state.accentPattern);
+      this.scheduler.setAccentBeats(state.accentBeats);
+      this.renderAccentBeats();
       this.renderBpm();
       this.setMode(state.mode, { persistChange: false });
     },
@@ -154,6 +160,54 @@
 
     updateBeatCounter() {
       this.el.meterLabel.textContent = `${this.state.beatsPerBar}/4`;
+    },
+
+    renderAccentBeats() {
+      if (!this.el.accentBeats) return;
+      const row = this.el.accentBeatsRow;
+      const isCustom = this.state.accentPattern === "custom";
+      if (row) row.hidden = !isCustom;
+      if (!isCustom) return;
+      const beats = this.state.beatsPerBar;
+      if (!Array.isArray(this.state.accentBeats) || this.state.accentBeats.length !== beats) {
+        this.state.accentBeats = Array.from({ length: beats }, (_, i) => i === 0);
+      }
+      this.el.accentBeats.textContent = "";
+      for (let i = 0; i < beats; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "accent-beat" + (this.state.accentBeats[i] ? " on" : "");
+        btn.textContent = String(i + 1);
+        btn.addEventListener("click", () => {
+          this.state.accentBeats[i] = !this.state.accentBeats[i];
+          btn.classList.toggle("on", this.state.accentBeats[i]);
+          this.scheduler.setAccentBeats(this.state.accentBeats);
+          this.persist();
+        });
+        this.el.accentBeats.appendChild(btn);
+      }
+    },
+
+    renderPresets() {
+      if (!this.el.presetSelect) return;
+      const select = this.el.presetSelect;
+      select.textContent = "";
+      const empty = document.createElement("option");      empty.value = "";
+      empty.textContent = "—";
+      select.appendChild(empty);
+      (this.state.presets || []).forEach((preset, index) => {
+        const opt = document.createElement("option");
+        opt.value = String(index);
+        opt.textContent = preset.name;
+        select.appendChild(opt);
+      });
+    },
+
+    renderStreak() {
+      if (!this.el.streakLabel) return;
+      const days = this.state.streakDays || 0;
+      const total = this.state.totalPracticeMinutes || 0;
+      this.el.streakLabel.textContent = t("streakDays", { days }) + " · " + t("totalPractice", { minutes: total });
     },
 
     renderHistory(sessions = window.MetronomeStorage.loadSessions()) {

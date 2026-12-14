@@ -116,6 +116,20 @@
       practiceComplete: "Practice time complete",
       appInitFailed: "Could not initialize the app.",
       bpmAccessible: "{bpm} beats per minute",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {

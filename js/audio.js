@@ -123,6 +123,7 @@
         this.running = false;
         this.subdivisions = 1;
         this.accentPattern = "downbeat";
+        this.accentBeats = null;
         this.stopAt = null;
       }
 
@@ -149,6 +150,10 @@
         this.accentPattern = pattern;
       }
 
+      setAccentBeats(beats) {
+        this.accentBeats = Array.isArray(beats) ? beats.map((v) => Boolean(v)) : null;
+      }
+
       setStopAt(time) {
         this.stopAt = Number.isFinite(time) ? time : null;
       }
@@ -157,6 +162,12 @@
         if (this.accentPattern === "every") return true;
         if (this.accentPattern === "backbeat") return beatIndex % 2 === 1;
         if (this.accentPattern === "none") return false;
+        if (this.accentPattern === "custom") {
+          if (Array.isArray(this.accentBeats) && this.accentBeats.length > beatIndex) {
+            return Boolean(this.accentBeats[beatIndex]);
+          }
+          return beatIndex === 0;
+        }
         return beatIndex === 0;
       }
 

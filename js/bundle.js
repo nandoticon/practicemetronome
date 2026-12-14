@@ -116,6 +116,20 @@
       practiceComplete: "Practice time complete",
       appInitFailed: "Could not initialize the app.",
       bpmAccessible: "{bpm} beats per minute",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -243,6 +257,20 @@
       practiceComplete: "Tempo de prática concluído",
       appInitFailed: "Não foi possível iniciar o aplicativo.",
       bpmAccessible: "{bpm} batidas por minuto",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -370,6 +398,20 @@
       practiceComplete: "Práctica completada",
       appInitFailed: "No se pudo iniciar la aplicación.",
       bpmAccessible: "{bpm} pulsos por minuto",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -497,6 +539,20 @@
       practiceComplete: "Esercizio completato",
       appInitFailed: "Impossibile inizializzare l'applicazione.",
       bpmAccessible: "{bpm} battiti al minuto",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -624,6 +680,20 @@
       practiceComplete: "Entraînement terminé",
       appInitFailed: "Impossible d’initialiser l’application.",
       bpmAccessible: "{bpm} battements par minute",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -751,6 +821,20 @@
       practiceComplete: "Übungszeit beendet",
       appInitFailed: "Die App konnte nicht gestartet werden.",
       bpmAccessible: "{bpm} Schläge pro Minute",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -878,6 +962,20 @@
       practiceComplete: "練習時間が終了しました",
       appInitFailed: "アプリを起動できませんでした。",
       bpmAccessible: "毎分{bpm}拍",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -1005,6 +1103,20 @@
       practiceComplete: "练习时间结束",
       appInitFailed: "无法初始化应用。",
       bpmAccessible: "每分钟 {bpm} 拍",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -1132,6 +1244,20 @@
       practiceComplete: "연습 시간이 끝났습니다",
       appInitFailed: "앱을 초기화할 수 없습니다.",
       bpmAccessible: "분당 {bpm}박",
+      hapticFeedback: "Haptic feedback",
+      midiOutput: "MIDI clock output",
+      customAccent: "Custom accents",
+      accentBeatsLabel: "Accent beats",
+      installApp: "Install app",
+      exportHistory: "Export CSV",
+      presets: "Presets",
+      loadPreset: "Load",
+      savePreset: "Save preset",
+      deletePreset: "Delete",
+      streak: "Practice streak",
+      streakDays: "{days} day streak",
+      totalPractice: "Total practice: {minutes} min",
+      dailyGoal: "Daily goal (min)",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = locale;
   if (typeof window !== "undefined") {
@@ -1170,9 +1296,17 @@
     language: "en-US",
     subdivisions: 1,
     accentPattern: "downbeat",
+    vibrateEnabled: false,
+    midiEnabled: false,
+    accentBeats: null,
+    dailyGoalMinutes: 10,
+    presets: [],
+    streakDays: 0,
+    lastPracticeDate: null,
+    totalPracticeMinutes: 0,
   });
   const validTones = new Set(["soft", "classic", "bright"]);
-  const validAccents = new Set(["downbeat", "backbeat", "every", "none"]);
+  const validAccents = new Set(["downbeat", "backbeat", "every", "none", "custom"]);
   const validLanguages = new Set(["en-US", "pt-BR", "es", "it", "fr", "de", "ja", "zh-CN", "ko"]);
   let saveTimer = 0;
   let pendingState = null;
@@ -1190,7 +1324,7 @@
       };
       return {
         bpm: Math.round(number("bpm", 30, 300)),
-        beatsPerBar: [2, 3, 4, 5, 6, 7, 8].includes(Number(parsed.beatsPerBar)) ? Number(parsed.beatsPerBar) : defaults.beatsPerBar,
+        beatsPerBar: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(Number(parsed.beatsPerBar)) ? Number(parsed.beatsPerBar) : defaults.beatsPerBar,
         mode: ["metronome", "speedloop", "endurance"].includes(parsed.mode) ? parsed.mode : defaults.mode,
         endurancePracticeSeconds: Math.round(number("endurancePracticeSeconds", 1, 3600)),
         enduranceRestSeconds: Math.round(number("enduranceRestSeconds", 0, 3600)),
@@ -1210,6 +1344,14 @@
         language: validLanguages.has(parsed.language) ? parsed.language : defaults.language,
         subdivisions: [1, 2, 4].includes(Number(parsed.subdivisions)) ? Number(parsed.subdivisions) : defaults.subdivisions,
         accentPattern: validAccents.has(parsed.accentPattern) ? parsed.accentPattern : defaults.accentPattern,
+        vibrateEnabled: typeof parsed.vibrateEnabled === "boolean" ? parsed.vibrateEnabled : defaults.vibrateEnabled,
+        midiEnabled: typeof parsed.midiEnabled === "boolean" ? parsed.midiEnabled : defaults.midiEnabled,
+        accentBeats: Array.isArray(parsed.accentBeats) ? parsed.accentBeats.map((v) => Boolean(v)) : defaults.accentBeats,
+        dailyGoalMinutes: Math.round(number("dailyGoalMinutes", 1, 240)),
+        presets: Array.isArray(parsed.presets) ? parsed.presets.filter((p) => p && typeof p === "object" && typeof p.name === "string").slice(0, 20) : defaults.presets,
+        streakDays: Math.round(number("streakDays", 0, 3650)),
+        lastPracticeDate: typeof parsed.lastPracticeDate === "string" ? parsed.lastPracticeDate : defaults.lastPracticeDate,
+        totalPracticeMinutes: Math.round(number("totalPracticeMinutes", 0, 1000000)),
       };
     } catch {
       return { ...defaults };
@@ -1408,6 +1550,7 @@
         this.running = false;
         this.subdivisions = 1;
         this.accentPattern = "downbeat";
+        this.accentBeats = null;
         this.stopAt = null;
       }
 
@@ -1434,6 +1577,10 @@
         this.accentPattern = pattern;
       }
 
+      setAccentBeats(beats) {
+        this.accentBeats = Array.isArray(beats) ? beats.map((v) => Boolean(v)) : null;
+      }
+
       setStopAt(time) {
         this.stopAt = Number.isFinite(time) ? time : null;
       }
@@ -1442,6 +1589,12 @@
         if (this.accentPattern === "every") return true;
         if (this.accentPattern === "backbeat") return beatIndex % 2 === 1;
         if (this.accentPattern === "none") return false;
+        if (this.accentPattern === "custom") {
+          if (Array.isArray(this.accentBeats) && this.accentBeats.length > beatIndex) {
+            return Boolean(this.accentBeats[beatIndex]);
+          }
+          return beatIndex === 0;
+        }
         return beatIndex === 0;
       }
 
@@ -1728,7 +1881,12 @@
 
         const intervals = [];
         for (let i = 1; i < this.taps.length; i++) intervals.push(this.taps[i] - this.taps[i - 1]);
-        const avgMs = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+        // discard obvious outliers to stabilize tempo
+        const sorted = [...intervals].sort((a, b) => a - b);
+        const median = sorted[Math.floor(sorted.length / 2)];
+        const filtered = intervals.filter((v) => Math.abs(v - median) <= median * 0.35);
+        const list = filtered.length >= 2 ? filtered : intervals;
+        const avgMs = list.reduce((a, b) => a + b, 0) / list.length;
         const bpm = Math.round(60000 / avgMs);
         const clamped = Math.min(CONFIG.MAX_BPM, Math.max(CONFIG.MIN_BPM, bpm));
         this.onTempo(clamped);
@@ -1794,6 +1952,18 @@
         window.MetronomeStorage.clearSessions();
         this.renderHistory();
       });
+      if (e.historyExport) {
+        e.historyExport.addEventListener("click", () => this.exportHistory());
+      }
+      if (e.presetLoad) {
+        e.presetLoad.addEventListener("click", () => this.loadPreset());
+      }
+      if (e.presetSave) {
+        e.presetSave.addEventListener("click", () => this.savePreset());
+      }
+      if (e.presetDelete) {
+        e.presetDelete.addEventListener("click", () => this.deletePreset());
+      }
       e.enduranceProgress.addEventListener("animationend", (event) => {
         if (event.target !== e.enduranceProgress) return;
         if (event.animationName === "endurance-enter") {
@@ -1865,8 +2035,23 @@
       e.accentPattern.addEventListener("change", () => {
         this.state.accentPattern = e.accentPattern.value;
         this.scheduler.setAccentPattern(this.state.accentPattern);
+        this.renderAccentBeats();
         this.persist();
       });
+
+      if (e.vibrateEnabled) {
+        e.vibrateEnabled.addEventListener("change", () => {
+          this.state.vibrateEnabled = e.vibrateEnabled.checked;
+          this.persist();
+        });
+      }
+      if (e.midiEnabled) {
+        e.midiEnabled.addEventListener("change", () => {
+          this.state.midiEnabled = e.midiEnabled.checked;
+          this.persist();
+          if (this.state.midiEnabled) this.initMidi();
+        });
+      }
 
       e.volume.addEventListener("input", () => {
         const parsed = Number(e.volume.value);
@@ -1962,9 +2147,11 @@
         }
       });
 
-      // Resume audio context if the page was backgrounded/suspended by the OS.
+      // Keep playback running in the background; resume the audio context when visible again.
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) this.handlePlaybackInterruption();
+        if (!document.hidden && this.engine?.ctx?.state === "suspended") {
+          this.engine.ctx.resume().catch(() => {});
+        }
       });
       window.addEventListener("pagehide", () => this.handlePlaybackInterruption());
     },
@@ -2247,6 +2434,7 @@
       });
       this.sessionLogged = true;
       this.renderHistory(sessions);
+      if (!interrupted) this.updateStreakOnSession();
     },
 
     /* -------------------- Frame loop (UI sync only) -------------------- */
@@ -2330,13 +2518,118 @@
       }
     },
 
-    releaseWakeLock() {
+          releaseWakeLock() {
       if (!this.wakeLock) return;
       const wakeLock = this.wakeLock;
       this.wakeLock = null;
       wakeLock.release().catch((error) => console.warn("Screen wake lock could not be released.", error));
       this.setWakeLockStatus("");
-    }
+    },
+
+    triggerHaptic(beatIndex) {
+      if (!this.state.vibrateEnabled) return;
+      if (!navigator.vibrate) return;
+      try { navigator.vibrate(beatIndex === 0 ? 20 : 8); } catch { /* ignore */ }
+    },
+
+    midiOutputs: null,
+    async initMidi() {
+      if (!navigator.requestMIDIAccess) return;
+      try {
+        const access = await navigator.requestMIDIAccess({ sysex: false });
+        this.midiOutputs = Array.from(access.outputs.values());
+      } catch (err) {
+        console.warn("MIDI access failed", err);
+        this.midiOutputs = [];
+      }
+    },
+    sendMidiClock() {
+      if (!this.state.midiEnabled) return;
+      if (!this.midiOutputs) this.initMidi();
+      const outputs = this.midiOutputs || [];
+      outputs.forEach((out) => {
+        try { out.send([0xF8]); } catch { /* ignore */ }
+      });
+    },
+
+    savePreset() {
+      const name = window.prompt(t("savePreset"));
+      if (!name) return;
+      const preset = {
+        name: String(name).slice(0, 40),
+        bpm: this.state.bpm,
+        beatsPerBar: this.state.beatsPerBar,
+        subdivisions: this.state.subdivisions,
+        accentPattern: this.state.accentPattern,
+        accentBeats: this.state.accentBeats,
+      };
+      this.state.presets = [...(this.state.presets || []), preset].slice(-20);
+      this.renderPresets();
+      this.persist();
+    },
+    loadPreset() {
+      const idx = Number(this.el.presetSelect?.value);
+      if (!Number.isFinite(idx) || idx < 0) return;
+      const preset = (this.state.presets || [])[idx];
+      if (!preset) return;
+      this.state.bpm = clamp(preset.bpm, CONFIG.MIN_BPM, CONFIG.MAX_BPM);
+      this.state.beatsPerBar = preset.beatsPerBar;
+      this.state.subdivisions = preset.subdivisions;
+      this.state.accentPattern = preset.accentPattern;
+      this.state.accentBeats = preset.accentBeats;
+      this.scheduler.setBeatsPerBar(this.state.beatsPerBar);
+      this.scheduler.setSubdivisions(this.state.subdivisions);
+      this.scheduler.setAccentPattern(this.state.accentPattern);
+      this.scheduler.setAccentBeats(this.state.accentBeats);
+      this.scheduler.setBpm(this.state.bpm);
+      this.visualizer.rebuild(this.state.beatsPerBar);
+      this.updateBeatCounter();
+      this.applyStateToUI();
+      this.renderBpm();
+      this.renderAccentBeats();
+      this.persist();
+    },
+    deletePreset() {
+      const idx = Number(this.el.presetSelect?.value);
+      if (!Number.isFinite(idx) || idx < 0) return;
+      this.state.presets = (this.state.presets || []).filter((_, i) => i !== idx);
+      this.renderPresets();
+      this.persist();
+    },
+
+    exportHistory() {
+      const sessions = window.MetronomeStorage.loadSessions();
+      const rows = [["startedAt", "durationSec", "mode", "startBpm", "endBpm", "interrupted"]];
+      sessions.forEach((s) => rows.push([s.startedAt, s.durationSec, s.mode, s.startBpm, s.endBpm, s.interrupted]));
+      const csv = rows.map((r) => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "practice-history.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    },
+
+    updateStreakOnSession() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (this.state.lastPracticeDate !== today) {
+        // check consecutive
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        if (this.state.lastPracticeDate === yesterday) {
+          this.state.streakDays = (this.state.streakDays || 0) + 1;
+        } else {
+          this.state.streakDays = 1;
+        }
+        this.state.lastPracticeDate = today;
+      }
+      const minutes = Math.round((this.engine.now - this.sessionStartTime) / 60);
+      this.state.totalPracticeMinutes = (this.state.totalPracticeMinutes || 0) + Math.max(1, minutes);
+      this.renderStreak();
+      this.persist();
+    },
 
   });
 })();
@@ -2531,6 +2824,8 @@
       this.el.countdownBeats.value = String(state.countdownBeats);
       this.el.wakeLockEnabled.checked = state.wakeLockEnabled;
       this.el.wakeLockEnabled.disabled = this.running || !("wakeLock" in navigator);
+      if (this.el.vibrateEnabled) this.el.vibrateEnabled.checked = !!state.vibrateEnabled;
+      if (this.el.midiEnabled) this.el.midiEnabled.checked = !!state.midiEnabled;
       if (!("wakeLock" in navigator)) this.setWakeLockStatus("screenLockUnsupported");
       this.el.loopStart.value = state.loopStart;
       this.el.loopTarget.value = state.loopTarget;
@@ -2540,11 +2835,15 @@
       this.el.enduranceRestSeconds.value = state.enduranceRestSeconds;
       this.el.enduranceSessions.value = state.enduranceSessions;
       this.updateLoopPhraseText();
+      this.renderPresets();
+      this.renderStreak();
 
       this.scheduler.setBpm(state.bpm);
       this.scheduler.setBeatsPerBar(state.beatsPerBar);
       this.scheduler.setSubdivisions(state.subdivisions);
       this.scheduler.setAccentPattern(state.accentPattern);
+      this.scheduler.setAccentBeats(state.accentBeats);
+      this.renderAccentBeats();
       this.renderBpm();
       this.setMode(state.mode, { persistChange: false });
     },
@@ -2667,6 +2966,54 @@
       this.el.meterLabel.textContent = `${this.state.beatsPerBar}/4`;
     },
 
+    renderAccentBeats() {
+      if (!this.el.accentBeats) return;
+      const row = this.el.accentBeatsRow;
+      const isCustom = this.state.accentPattern === "custom";
+      if (row) row.hidden = !isCustom;
+      if (!isCustom) return;
+      const beats = this.state.beatsPerBar;
+      if (!Array.isArray(this.state.accentBeats) || this.state.accentBeats.length !== beats) {
+        this.state.accentBeats = Array.from({ length: beats }, (_, i) => i === 0);
+      }
+      this.el.accentBeats.textContent = "";
+      for (let i = 0; i < beats; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "accent-beat" + (this.state.accentBeats[i] ? " on" : "");
+        btn.textContent = String(i + 1);
+        btn.addEventListener("click", () => {
+          this.state.accentBeats[i] = !this.state.accentBeats[i];
+          btn.classList.toggle("on", this.state.accentBeats[i]);
+          this.scheduler.setAccentBeats(this.state.accentBeats);
+          this.persist();
+        });
+        this.el.accentBeats.appendChild(btn);
+      }
+    },
+
+    renderPresets() {
+      if (!this.el.presetSelect) return;
+      const select = this.el.presetSelect;
+      select.textContent = "";
+      const empty = document.createElement("option");      empty.value = "";
+      empty.textContent = "—";
+      select.appendChild(empty);
+      (this.state.presets || []).forEach((preset, index) => {
+        const opt = document.createElement("option");
+        opt.value = String(index);
+        opt.textContent = preset.name;
+        select.appendChild(opt);
+      });
+    },
+
+    renderStreak() {
+      if (!this.el.streakLabel) return;
+      const days = this.state.streakDays || 0;
+      const total = this.state.totalPracticeMinutes || 0;
+      this.el.streakLabel.textContent = t("streakDays", { days }) + " · " + t("totalPractice", { minutes: total });
+    },
+
     renderHistory(sessions = window.MetronomeStorage.loadSessions()) {
       this.el.historyList.textContent = "";
       this.el.historyEmpty.hidden = sessions.length > 0;
@@ -2737,7 +3084,7 @@
     MAX_BPM: 300,
     DEFAULT_BPM: 120,
     DEFAULT_BEATS: 4,
-    SCHEDULE_AHEAD: 0.12,      // seconds of audio queued in advance
+    SCHEDULE_AHEAD: 1.0,       // seconds of audio queued in advance (background tab accuracy)
     SCHEDULER_INTERVAL: 25,    // ms between scheduler wakeups
     CLICK_DURATION: 0.045,     // seconds
     CLICK_FREQ_DOWN: 1600,     // Hz, accented downbeat
@@ -2845,6 +3192,17 @@
         metronomePanel: document.getElementById("metronomePanel"),
         wakeLockEnabled: document.getElementById("wakeLockEnabled"),
         wakeLockStatus: document.getElementById("wakeLockStatus"),
+        vibrateEnabled: document.getElementById("vibrateEnabled"),
+        midiEnabled: document.getElementById("midiEnabled"),
+        accentBeatsRow: document.getElementById("accentBeatsRow"),
+        accentBeats: document.getElementById("accentBeats"),
+        presetSelect: document.getElementById("presetSelect"),
+        presetLoad: document.getElementById("presetLoad"),
+        presetSave: document.getElementById("presetSave"),
+        presetDelete: document.getElementById("presetDelete"),
+        streakLabel: document.getElementById("streakLabel"),
+        historyExport: document.getElementById("historyExport"),
+        installBtn: document.getElementById("installBtn"),
         settingsHint: document.getElementById("settingsHint"),
         themeSelect: document.getElementById("themeSelect"),
         languageSelect: document.getElementById("languageSelect"),
@@ -2862,6 +3220,8 @@
       this.scheduler = new Scheduler(this.engine, (beatIndex, time, count) => {
         this.visualizer.enqueue(beatIndex, time, count);
         this.handleScheduledBeat(time, count);
+        this.triggerHaptic(beatIndex);
+        this.sendMidiClock();
       });
 
       this.tap = new TapTempo((bpm) => this.setBpm(bpm, { fromTap: true }));
@@ -2931,3 +3291,24 @@ if (
       .catch((error) => console.warn("Offline support could not start.", error));
   });
 }
+
+let deferredPrompt = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
+  if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch { /* ignore */ }
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
+}
+window.addEventListener("appinstalled", () => {
+  deferredPrompt = null;
+  if (installBtn) installBtn.hidden = true;
+});
