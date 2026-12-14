@@ -1,4 +1,4 @@
-const CACHE_NAME = "practice-metronome-v19";
+const CACHE_NAME = "practice-metronome-v20";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -49,13 +49,31 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+  const isCacheFirstFile = APP_FILES.includes(url.pathname.replace(self.location.pathname, "./")) ||
+    APP_FILES.includes("./" + url.pathname.split("/").pop());
+
+  const networkFirst = async () => {
+    try {
+      const response = await fetch(request);
       if (response.ok) {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
       }
       return response;
-    }))
-  );
+    } catch {
+      return (await caches.match(request)) || Response.error();
+    }
+  };
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (isCacheFirstFile && cached) {
+      // Serve the cached copy at once, but refresh it for next time.
+      fetch(request).then((response) => {
+        if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+      }).catch(() => {});
+      return cached;
+    }
+    return networkFirst();
+  })());
 });
