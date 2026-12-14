@@ -12,9 +12,12 @@
     }
 
     configure({ start, target, minutes }) {
-      this.start = clamp(start, 30, 300);
-      this.target = clamp(target, 30, 300);
-      this.durationSec = Math.max(1, minutes) * 60;
+      const s = Number.isFinite(start) ? start : this.start;
+      const tg = Number.isFinite(target) ? target : this.target;
+      const m = Number.isFinite(minutes) ? minutes : 1;
+      this.start = clamp(s, 30, 300);
+      this.target = clamp(tg, 30, 300);
+      this.durationSec = Math.max(1, m) * 60;
     }
 
     begin(atTime) {
@@ -22,7 +25,8 @@
     }
 
     sample(atTime) {
-      const elapsed = Math.max(0, atTime - this.startedAt);
+      const now = Number.isFinite(atTime) ? atTime : this.startedAt;
+      const elapsed = Math.max(0, now - this.startedAt);
       const progress = clamp(elapsed / this.durationSec, 0, 1);
       const bpm = this.start + (this.target - this.start) * progress;
       return { bpm: Math.round(bpm), progress, rampDone: progress >= 1 };
@@ -31,20 +35,21 @@
 
   class SpeedLoopCadence {
     constructor(bars = 4) {
-      this.bars = bars;
+      this.bars = Number.isFinite(bars) ? Math.max(1, Math.round(bars)) : 4;
       this.beatCount = 0;
       this.beatsPerBar = 4;
     }
 
     reset(bars = this.bars) {
-      this.bars = bars;
+      this.bars = Number.isFinite(bars) ? Math.max(1, Math.round(bars)) : this.bars;
       this.beatCount = 0;
     }
 
     advance(beatsPerBar) {
-      this.beatsPerBar = beatsPerBar;
+      const perBar = Number.isFinite(beatsPerBar) && beatsPerBar >= 1 ? Math.round(beatsPerBar) : this.beatsPerBar;
+      this.beatsPerBar = perBar;
       this.beatCount += 1;
-      const phraseBeats = beatsPerBar * this.bars;
+      const phraseBeats = perBar * this.bars;
       return this.beatCount > 1 && (this.beatCount - 1) % phraseBeats === 0;
     }
 
@@ -56,21 +61,26 @@
 
   class EnduranceWorkout {
     constructor({ practiceSeconds, restSeconds, sessions }) {
-      this.practiceSeconds = Math.max(1, practiceSeconds);
-      this.restSeconds = Math.max(0, restSeconds);
-      this.sessions = Math.max(1, sessions);
+      const practice = Number.isFinite(practiceSeconds) ? practiceSeconds : 30;
+      const rest = Number.isFinite(restSeconds) ? restSeconds : 0;
+      const sessionCount = Number.isFinite(sessions) ? sessions : 1;
+      this.practiceSeconds = Math.max(1, practice);
+      this.restSeconds = Math.max(0, rest);
+      this.sessions = Math.max(1, sessionCount);
       this.currentSession = 0;
       this.phase = "idle";
       this.phaseEndsAt = 0;
     }
 
     start(atTime) {
+      const t = Number.isFinite(atTime) ? atTime : 0;
       this.currentSession = 1;
       this.phase = "practice";
-      this.phaseEndsAt = atTime + this.practiceSeconds;
+      this.phaseEndsAt = t + this.practiceSeconds;
     }
 
     advance(atTime) {
+      if (!Number.isFinite(atTime)) return null;
       if (this.phase === "idle" || atTime < this.phaseEndsAt) return null;
       if (this.phase === "practice") {
         if (this.currentSession >= this.sessions) return "complete";
@@ -88,10 +98,12 @@
   }
 
   const initialBpm = (mode, bpm, loopStart) =>
-    mode === "speedloop" ? clamp(loopStart, 30, 300) : bpm;
+    mode === "speedloop"
+      ? clamp(Number.isFinite(loopStart) ? loopStart : 120, 30, 300)
+      : (Number.isFinite(bpm) ? bpm : 120);
 
   const practiceTimerEnd = (atTime, enabled, minutes) =>
-    enabled ? atTime + Math.max(1, minutes) * 60 : null;
+    enabled ? (Number.isFinite(atTime) ? atTime : 0) + Math.max(1, Number.isFinite(minutes) ? minutes : 1) * 60 : null;
 
   const api = { SpeedRamp, SpeedLoopCadence, EnduranceWorkout, initialBpm, practiceTimerEnd };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
