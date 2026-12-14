@@ -1,4 +1,4 @@
-const CACHE_NAME = "practice-metronome-v21";
+const CACHE_NAME = "practice-metronome-v22";
 const APP_FILES = [
   "./",
   "./index.html",

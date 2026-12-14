@@ -521,6 +521,7 @@ body.has-sticky-playback .sticky-playback {
 
 .beat-dot.active {
   transform: scale(1.18);
+  transition-duration: 0ms;
   background: var(--beat-on);
   color: #102018;
   animation: beat-pulse 180ms ease-out;
@@ -536,8 +537,9 @@ body.has-sticky-playback .sticky-playback {
 }
 
 @keyframes beat-pulse {
-  from { transform: scale(0.86); }
-  to { transform: scale(1.16); }
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18); }
+  100% { transform: scale(1.18); }
 }
 
 .beat-dot::before {
