@@ -43,7 +43,7 @@
       this.el.themeSelect.value = value;
       if (value === "system") delete document.documentElement.dataset.theme;
       else document.documentElement.dataset.theme = value;
-      const systemLight = window.matchMedia?.("(prefers-color-scheme: light)").matches ?? false;
+      const systemLight = window.matchMedia?.("(prefers-color-scheme: light)")?.matches ?? false;
       document.querySelector('meta[name="theme-color"]')?.setAttribute(
         "content",
         (value === "light" || (value === "system" && systemLight)) ? "#f3f5f8" : "#101114"
@@ -125,10 +125,11 @@
 
     observePlaybackControls() {
       if (!("IntersectionObserver" in window) || !this.el.consoleActions) return;
-      const mobile = window.matchMedia("(max-width: 759px)");
+      const mediaQuery = (typeof window.matchMedia === "function") ? window.matchMedia("(max-width: 759px)") : null;
+      if (!mediaQuery) return;
       let actionsVisible = true;
       const update = () => {
-        const visible = mobile.matches && !actionsVisible;
+        const visible = mediaQuery.matches && !actionsVisible;
         this.el.stickyPlayback.hidden = !visible;
         document.body.classList.toggle("has-sticky-playback", visible);
       };
@@ -137,8 +138,8 @@
         update();
       }, { threshold: [0, 0.25] });
       observer.observe(this.el.consoleActions);
-      if (mobile.addEventListener) mobile.addEventListener("change", update);
-      else mobile.addListener(update);
+      if (mediaQuery.addEventListener) mediaQuery.addEventListener("change", update);
+      else mediaQuery.addListener(update);
       update();
     },
 
