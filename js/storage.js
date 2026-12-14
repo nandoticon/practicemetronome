@@ -32,6 +32,7 @@
   const validAccents = new Set(["downbeat", "backbeat", "every", "none"]);
   const validLanguages = new Set(["en-US", "pt-BR", "es", "it", "fr", "de", "ja", "zh-CN", "ko"]);
   let saveTimer = 0;
+  let pendingState = null;
 
   const load = () => {
     try {
@@ -72,16 +73,30 @@
     }
   };
 
-  const save = (state) => {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(state));
-      } catch {
-        /* Storage may be unavailable or full. */
-      }
-    }, WAIT_MS);
+  const writeSettings = (state) => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
   };
+
+  const flush = () => {
+    if (!saveTimer) return true;
+    clearTimeout(saveTimer);
+    saveTimer = 0;
+    const state = pendingState;
+    pendingState = null;
+    return state ? writeSettings(state) : true;
+  };
+
+  const save = (state) => {
+    pendingState = state;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flush, WAIT_MS);
+  };
+
+  // Write pending settings now, so a change made just before the page closes is not lost.
+  if (typeof window !== "undefined") {
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+  }
 
   const loadSessions = () => {
     try {
@@ -119,7 +134,7 @@
     return true;
   };
 
-  const api = { load, save, loadSessions, saveSession, clearSessions };
+  const api = { load, save, flush, loadSessions, saveSession, clearSessions };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.MetronomeStorage = Object.freeze(api);
 })();
