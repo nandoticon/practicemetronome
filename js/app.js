@@ -153,6 +153,7 @@
         this.updatePhraseIndicator(beatIndex, time);
       });
       this.visualizer.attach(this.engine);
+      this.visualizer.setSubdivisions(this.state.subdivisions);
 
       this.scheduler = new Scheduler(this.engine, (beatIndex, time, count) => {
         this.visualizer.enqueue(beatIndex, time, count);

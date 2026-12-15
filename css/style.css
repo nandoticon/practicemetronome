@@ -705,6 +705,28 @@ body.has-sticky-playback .sticky-playback {
   }
 }
 
+.beat-subdivisions {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+}
+
+.beat-subdivision {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  opacity: 0.5;
+}
+
+.beat-dot.active .beat-subdivision {
+  background: #102018;
+  opacity: 0.8;
+}
+
 .tempo {
   display: flex;
   flex-direction: column;

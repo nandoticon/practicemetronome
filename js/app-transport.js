@@ -124,6 +124,7 @@
         this.state.subdivisions = Math.max(1, Math.round(toInt(e.subdivisions.value, 1)));
         e.subdivisions.value = String(this.state.subdivisions);
         this.scheduler.setSubdivisions(this.state.subdivisions);
+        this.visualizer.setSubdivisions(this.state.subdivisions);
         this.persist();
       });
 

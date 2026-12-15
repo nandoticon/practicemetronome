@@ -37,6 +37,7 @@
       this.scheduler.setBpm(state.bpm);
       this.scheduler.setBeatsPerBar(state.beatsPerBar);
       this.scheduler.setSubdivisions(state.subdivisions);
+      this.visualizer.setSubdivisions(state.subdivisions);
       this.scheduler.setAccentPattern(state.accentPattern);
       this.scheduler.setAccentBeats(state.accentBeats);
       this.renderAccentBeats();

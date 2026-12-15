@@ -10,19 +10,38 @@
         this.queue = [];
         this.rafId = null;
         this.engine = null;
+        this.subdivisions = 1;
       }
 
       attach(engine) {
         this.engine = engine;
       }
 
+      setSubdivisions(count) {
+        const value = Number.isFinite(count) ? Math.max(1, Math.round(count)) : this.subdivisions;
+        if (value === this.subdivisions) return;
+        this.subdivisions = value;
+        if (this.dots.length) this.rebuild(this.dots.length);
+      }
+
       rebuild(count) {
         this.container.textContent = "";
         this.container.style.setProperty("--beat-count", String(count));
+        this.container.style.setProperty("--subdivision-count", String(this.subdivisions));
         this.dots = [];
         for (let i = 0; i < count; i++) {
           const dot = document.createElement("div");
           dot.className = "beat-dot" + (i === 0 ? " downbeat" : "");
+          if (this.subdivisions > 1) {
+            const subs = document.createElement("div");
+            subs.className = "beat-subdivisions";
+            for (let s = 0; s < this.subdivisions; s++) {
+              const sub = document.createElement("span");
+              sub.className = "beat-subdivision";
+              subs.appendChild(sub);
+            }
+            dot.appendChild(subs);
+          }
           this.container.appendChild(dot);
           this.dots.push(dot);
         }
